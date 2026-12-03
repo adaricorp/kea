@@ -5,6 +5,16 @@
     ":rebaseStalePrs"
   ],
   "labels": ["Chore"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Read the Kea version each Dockerfile pins. The `# renovate:` comment above `ARG VERSION=` names the cloudsmith image whose tags carry Kea's releases; without this manager Renovate never reads that comment, and the Dependency Dashboard listed only the Alpine base image. The packageRules below then apply as written: even-minor stable trains only, patches auto-merge, minors get a review PR.",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": [
+        "#\\s*renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\s*\\nARG VERSION=(?<currentValue>\\S+)"
+      ]
+    }
+  ],
   "packageRules": [
     {
       "description": "Track ISC's kea-dhcp4/kea-dhcp6 (cloudsmith) and bump each Dockerfile's ARG VERSION. Both components track the same Kea release, so Renovate groups them into one PR by default. Restrict to STABLE releases only: Kea ships stable on EVEN minor series (3.0, 3.2, 3.4, ...) and development snapshots on ODD minors (3.1, 3.3), which must never reach the fleet. The even-minor regex excludes odd-minor dev tags.",

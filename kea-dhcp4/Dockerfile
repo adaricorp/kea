@@ -36,7 +36,7 @@ LABEL org.opencontainers.image.licenses="MPL-2.0"
 # be found at: https://cloudsmith.io/~isc/repos/kea-2-5/setup/#formats-alpine
 #
 # renovate: datasource=docker depName=docker.cloudsmith.io/isc/docker/kea-dhcp4 registryUrl=https://docker.cloudsmith.io
-ARG VERSION=3.2.0
+ARG VERSION=3.2.1
 ARG TOKEN
 ARG PREMIUM
 

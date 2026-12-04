@@ -23,7 +23,7 @@
 # - open source hooks
 # - possible to build with premium hooks
 
-FROM alpine:3.24
+FROM alpine:3.25
 LABEL org.opencontainers.image.authors="Kea Developers <kea-dev@lists.isc.org>"
 LABEL org.opencontainers.image.source="https://github.com/adaricorp/kea"
 LABEL org.opencontainers.image.description="Multi-arch (amd64+arm64) build of ISC's kea-dhcp6 image for Adari"
